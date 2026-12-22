@@ -1,47 +1,45 @@
 # Network Threat Investigation
 
-A hands-on network security investigation portfolio project using **Nmap** and **Wireshark**.
+A hands-on network security investigation portfolio project using **Nmap**, **Wireshark**, Windows PowerShell, and Kali Linux.
 
-> **Status:** Phase 1 completed for the scoped VMware NAT lab. The findings and limitations are documented in the final report.
+> **Status:** Phase 1 completed for the scoped VMware NAT lab. See the final report for findings, limitations, and recommendations.
 
 ## Objectives
-
-- Discover hosts and exposed services in an authorized lab network.
-- Analyze packet captures for DNS, TCP, and HTTP activity.
-- Identify and document suspicious or unexpected network behavior.
-- Correlate scan observations with packet-level evidence.
-- Produce a concise investigation report with limitations and remediation recommendations.
+- Discover hosts and services in an authorized lab network.
+- Analyze packet captures and TCP behavior.
+- Correlate network observations with endpoint and firewall configuration.
+- Document evidence, limitations, and defensible security recommendations.
 
 ## Tools
-
 - Nmap — host discovery and service enumeration
 - Wireshark — packet capture and protocol analysis
-- Windows and Kali Linux — lab endpoints (final topology to be documented)
+- Windows PowerShell — listener, process, and firewall validation
+- Kali Linux and Windows — authorized lab endpoints
 
 ## Lab safety and scope
+All testing is limited to systems and networks owned by the author or explicitly authorized for assessment. No public targets or third-party networks are in scope. Evidence is reviewed for credentials, tokens, personal data, and unrelated traffic before publication.
 
-All testing must be limited to systems and networks that I own or have explicit permission to assess. No public targets or third-party networks are in scope.
+## Phase 1 findings
+- TCP ports 902 and 912 on Windows VMnet8 address `192.168.215.1` responded to controlled SYN probes from Kali `192.168.215.128`.
+- Windows listener checks attributed both ports to `vmware-authd.exe`.
+- Enabled VMware Authd inbound Allow rules were identified for Domain and Private profiles.
+- ActiveStore showed all firewall profiles enabled, with inbound Block and outbound Allow defaults.
+- VMnet8's NetworkCategory was not returned by the collected query; the exact applicable firewall rule remains unconfirmed.
+- Wireshark corroborated SYN, SYN-ACK, RST sequences for both ports.
 
-Any published packet captures, screenshots, and logs will be reviewed and sanitized to remove personal data, public IPs where inappropriate, credentials, tokens, and other sensitive information.
-
-## Investigation workflow
-
-1. **Define scope:** document the lab devices, IP range, authorization, and test window.
-2. **Discover:** perform a controlled Nmap host-discovery scan.
-3. **Enumerate:** identify services on the authorized lab target and record the exact command and output.
-4. **Capture:** capture relevant traffic in Wireshark during the controlled tests.
-5. **Analyze:** inspect DNS queries, TCP handshakes, connection behavior, and any unexpected traffic.
-6. **Correlate:** compare Nmap observations with packet-capture evidence.
-7. **Report:** document observations, evidence references, impact, confidence, and recommended actions.
+**Scope limitation:** The evidence establishes reachability from the Kali VM over the VMware virtual network only. It does not establish physical LAN or public internet exposure, successful authentication, or exploitation.
 
 ## Repository structure
-
 ```text
 Network-Threat-Investigation/
 ├── README.md
 ├── analysis/
-│   ├── investigation-notes.md
-│   └── phase-1-*.md
+│   ├── discovery-and-enumeration.md
+│   ├── windows-listener-validation.md
+│   ├── firewall-rule-analysis.md
+│   ├── firewall-logging-and-audit.md
+│   ├── vmnet8-profile-analysis.md
+│   └── tcp-packet-analysis.md
 ├── evidence/
 │   ├── README.md
 │   └── phase1-vmware-authd-rescan.txt
@@ -52,28 +50,11 @@ Network-Threat-Investigation/
     └── README.md
 ```
 
-## Phase 1 findings
+## Final report
+See [Phase 1 Final Investigation Report](reports/phase-1-final-investigation-report.md).
 
-- TCP ports 902 and 912 on the Windows VMnet8 address responded to controlled Nmap SYN probes from the Kali VM.
-- Windows-side listener checks attributed both ports to `vmware-authd.exe`.
-- Enabled VMware Authd inbound Allow rules were identified for Domain and Private profiles.
-- The effective Windows Firewall baseline showed all profiles enabled, with inbound Block and outbound Allow.
-- The VMnet8 NetworkCategory was not returned by the collected query, so the exact applicable VMware firewall rule remains unconfirmed.
-- Packet-level Wireshark evidence corroborated the SYN, SYN-ACK, RST sequence for both ports.
-
-**Scope limitation:** These observations establish reachability from the Kali VM over the VMware virtual network only. They do not establish physical LAN or public internet exposure, successful authentication, or exploitation.
-
-See the [Phase 1 final investigation report](reports/phase-1-final-investigation-report.md) for methodology, detailed findings, evidence references, limitations, and recommendations.
-
-## Reproducibility
-
-For each test, the documentation will include:
-- Date and lab environment
-- Target scope (sanitized)
-- Exact command or Wireshark display filter
-- Relevant output or screenshot
-- Interpretation and limitations
+## Evidence
+The raw timestamped Nmap rescan output is stored in `evidence/phase1-vmware-authd-rescan.txt`. The supplied PCAPNG was inspected locally; its verified packet observations are documented in `analysis/tcp-packet-analysis.md`, but the binary capture itself is not stored in this repository.
 
 ## Author
-
 Uday Kumar
