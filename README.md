@@ -2,7 +2,7 @@
 
 A hands-on network security investigation portfolio project using **Nmap** and **Wireshark**.
 
-> **Status:** Lab setup and evidence collection in progress. Findings will be added only after the tests are performed and verified.
+> **Status:** Phase 1 completed for the scoped VMware NAT lab. The findings and limitations are documented in the final report.
 
 ## Objectives
 
@@ -40,18 +40,30 @@ Any published packet captures, screenshots, and logs will be reviewed and saniti
 Network-Threat-Investigation/
 ├── README.md
 ├── analysis/
-│   └── investigation-notes.md
+│   ├── investigation-notes.md
+│   └── phase-1-*.md
 ├── evidence/
-│   └── README.md
+│   ├── README.md
+│   └── phase1-vmware-authd-rescan.txt
 ├── reports/
-│   └── README.md
+│   ├── README.md
+│   └── phase-1-final-investigation-report.md
 └── screenshots/
     └── README.md
 ```
 
-## Findings
+## Phase 1 findings
 
-No findings are claimed yet. Results, screenshots, and packet-capture references will be added after the lab investigation is completed.
+- TCP ports 902 and 912 on the Windows VMnet8 address responded to controlled Nmap SYN probes from the Kali VM.
+- Windows-side listener checks attributed both ports to `vmware-authd.exe`.
+- Enabled VMware Authd inbound Allow rules were identified for Domain and Private profiles.
+- The effective Windows Firewall baseline showed all profiles enabled, with inbound Block and outbound Allow.
+- The VMnet8 NetworkCategory was not returned by the collected query, so the exact applicable VMware firewall rule remains unconfirmed.
+- Packet-level Wireshark evidence corroborated the SYN, SYN-ACK, RST sequence for both ports.
+
+**Scope limitation:** These observations establish reachability from the Kali VM over the VMware virtual network only. They do not establish physical LAN or public internet exposure, successful authentication, or exploitation.
+
+See the [Phase 1 final investigation report](reports/phase-1-final-investigation-report.md) for methodology, detailed findings, evidence references, limitations, and recommendations.
 
 ## Reproducibility
 
