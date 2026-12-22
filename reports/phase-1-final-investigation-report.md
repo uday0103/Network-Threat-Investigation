@@ -121,12 +121,12 @@ The evidence is insufficient to conclude that the service is exposed to the phys
 ## 8. Evidence index
 
 - `evidence/phase1-vmware-authd-rescan.txt` — timestamped Nmap rescan output
-- `analysis/phase-1-host-discovery-and-service-enumeration.md` — initial host and service discovery
-- `analysis/phase-1-windows-listener-validation.md` — Windows listener and process attribution
-- `analysis/phase-1-vmware-firewall-rule-scope.md` — VMware firewall rule scope
-- `analysis/phase-1-effective-windows-firewall-profile-baseline.md` — effective profile baseline
-- `analysis/phase-1-vmnet8-firewall-profile-correlation.md` — VMnet8 profile limitation
-- `analysis/phase-1-vmware-authd-tcp-syn-packet-analysis.md` — packet-level SYN scan analysis
+- `analysis/discovery-and-enumeration.md` — initial host and service discovery
+- `analysis/windows-listener-validation.md` — Windows listener and process attribution
+- `analysis/firewall-rule-analysis.md` — VMware firewall rule scope and effective profile baseline
+- `analysis/firewall-logging-and-audit.md` — firewall logging, event channels, and Filtering Platform audit review
+- `analysis/vmnet8-profile-analysis.md` — VMnet8 profile limitation
+- `analysis/tcp-packet-analysis.md` — packet-level SYN scan analysis
 
 ## 9. Conclusion
 
