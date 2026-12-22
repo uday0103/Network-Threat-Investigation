@@ -1,0 +1,11 @@
+# Nmap 7.99 scan initiated Tue Dec 22 10:28:00 2026 as: /usr/lib/nmap/nmap -sS -sV -T3 -p 902,912 -oN phase1-vmware-authd-rescan.txt 192.168.215.1
+Nmap scan report for 192.168.215.1
+Host is up (0.00044s latency).
+
+PORT    STATE SERVICE         VERSION
+902/tcp open  ssl/vmware-auth VMware Authentication Daemon 1.10 (Uses VNC, SOAP)
+912/tcp open  vmware-auth     VMware Authentication Daemon 1.0 (Uses VNC, SOAP)
+MAC Address: 00:50:56:C0:00:08 (VMware)
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+# Nmap done at Tue Dec 22 10:28:02 2026 -- 1 IP address (1 host up) scanned in 1.73 seconds
