@@ -1,5 +1,5 @@
 # Evidence
 
-Place sanitized, lab-generated evidence here.
+This folder contains the raw Nmap rescan output from the Phase 1 lab.
 
-Before committing files, verify that captures and logs contain no credentials, tokens, personal data, or unrelated third-party traffic. Document capture context and hashes where appropriate.
+Before adding more files, check that they do not contain passwords, tokens, personal information, or traffic from unrelated systems. For packet captures and logs, record where and how they were collected. Add file hashes when useful so the files can be checked later.
