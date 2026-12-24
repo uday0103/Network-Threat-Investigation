@@ -1,32 +1,48 @@
-# Windows Listener and Executable Validation
+# Checking the Windows Listeners
 
-## Listener and process attribution
-Commands:
+After Nmap found ports 902 and 912 open, I checked Windows to find which process was listening on them.
+
+## 1. Check the listening ports
+
+I ran this command in PowerShell:
+
 ```powershell
 Get-NetTCPConnection -LocalPort 902,912 -State Listen |
 Format-Table LocalAddress,LocalPort,OwningProcess
-
-Get-Process -Id 4580
 ```
 
-Observed:
+The output showed:
 
-| Local address | TCP port | PID | Process |
+| Local address | Port | PID | Process |
 |---|---:|---:|---|
 | 0.0.0.0 | 902 | 4580 | vmware-authd |
 | 0.0.0.0 | 912 | 4580 | vmware-authd |
 
-Both listeners were bound to `0.0.0.0`, meaning all local IPv4 interfaces. This is an exposure consideration, not proof of reachability from every network. Reachability depends on firewall policy and network controls.
+Both ports were owned by PID 4580. I checked that PID with:
 
-## Executable signature
-Command:
+```powershell
+Get-Process -Id 4580
+```
+
+Windows identified the process as `vmware-authd`.
+
+The address `0.0.0.0` means the process is listening on all local IPv4 interfaces. It does not automatically mean every network can reach it. Routing and firewall rules still matter.
+
+## 2. Check the executable signature
+
+I checked the Authenticode signature:
+
 ```powershell
 Get-AuthenticodeSignature "C:\Program Files (x86)\VMware\VMware Workstation\vmware-authd.exe" |
 Format-List Status,SignerCertificate
 ```
-Observed signature status: Valid. Signer: Broadcom Inc. Issuer: DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1. Certificate validity reported by PowerShell: 28 March 2024 through 31 March 2027.
 
-A valid Authenticode signature supports the executable's publisher/integrity assessment at validation time; it does not prove the process is safe in every context or that its exposure is appropriate.
+The signature status was **Valid**. The signer was **Broadcom Inc.** The certificate issuer shown by PowerShell was DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1. The certificate dates shown were 28 March 2024 to 31 March 2027.
 
-## Assessment
-Windows listener ownership correlates with Nmap's VMware Authentication Daemon fingerprints on TCP 902 and 912. No vulnerability or compromise was established. Do not stop the service or alter firewall rules without assessing VMware Workstation dependencies and obtaining authorization.
+A valid signature helps confirm the publisher and file integrity at the time I checked it. It does not prove that a service is safe to expose in every situation.
+
+## Result
+
+The Windows process check matched the VMware Authentication Daemon fingerprints reported by Nmap for ports 902 and 912.
+
+I did not find evidence of a vulnerability or compromise in this step. I also did not stop the service or change its firewall rules, because that could affect VMware Workstation.
